@@ -95,6 +95,7 @@ def page(fichier, titre, meta, corps, data=(), index=True):
 <link rel="icon" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v={V}">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
 {ld(*data) if data else ""}
 </head>
 <body>
@@ -117,6 +118,7 @@ def page(fichier, titre, meta, corps, data=(), index=True):
 <div><h2>Mes prestations</h2><ul>{serv.replace(">Terrasse et", ">Aménagement de terrasse et")}</ul></div>
 <div><h2>Contact</h2><ul><li>{tel()}</li><li><a class="lien" href="mailto:{C["EMAIL"]}">{ic("mail")}<span>{C["EMAIL"]}</span></a></li><li><a class="lien" href="{C["INSTAGRAM"]}" rel="noopener">{ic("insta")}<span>@asbydeco</span></a></li><li>Zone d’intervention : Toulouse et ses environs.</li></ul></div>
 </div><div class="large pied-bas"><span>© {datetime.date.today().year} Anne-Sophie Oger, AS By Déco</span><a href="mentions-legales.html">Mentions légales et confidentialité</a></div></footer>
+{"" if fichier in (DEVIS, "404.html") else f'<div class="m-devis">{btn()}<a class="m-tel" href="tel:{C["TEL_INT"]}" aria-label="Appeler le {C["TEL"]}">{ic("tel")}</a></div>'}
 <script src="assets/app.js?v={V}" defer></script>
 </body></html>'''
     (H / fichier).write_text(doc)
@@ -177,6 +179,10 @@ HALLO = ("cheminee-restaurant-avant-decoration", "decoration-halloween-restauran
 TABLE = ("table-bois-avant-remise-en-etat", "table-bois-relooking-decoration-interieur")
 
 # ---------- Accueil
+ATOUTS = ("Premier rendez-vous à domicile", "Devis gratuit", "Tous les styles", "Toulouse et ses environs", "Vos meubles ont leur place", "Petits et grands espaces", "Particuliers, restaurants et commerces")
+def defile():  # bandeau défilant ; la copie sert à la boucle et n'est pas lue par les lecteurs d'écran
+    li = "".join(f"<li>{a}</li>" for a in ATOUTS)
+    return f'<div class="defile"><div class="defile-in"><ul>{li}</ul><ul aria-hidden="true">{li}</ul></div><button class="defile-b" type="button" aria-label="Arrêter le défilement"><span></span></button></div>'
 p = T["accueil"]; ouv, bien, prest, av, insp, et, zone, faq, clo = p["sec"]
 sans_b = lambda c: [x for x in c if x[0] != "b"]
 def tuile(s, x):
@@ -184,14 +190,15 @@ def tuile(s, x):
     plus = f'<div class="car car-plus"><div class="car-in">{img("table-ete-sous-tonnelle", "420px")}</div></div>' if s["cle"] == "terrasse" else ""
     return f'''<li class="duo"><div class="car"><div class="car-in">{img(s["photo"], "(max-width:600px) 92vw, (max-width:1040px) 50vw, 420px")}</div></div>
 <div class="car"><a class="car-in car-txt" href="{lien(b)}"><h3>{x["t"]}</h3>{corps(sans_b(x["c"]))}<span class="voir">{b}</span></a></div>{plus}</li>'''
-page("index.html", p["titre"], p["meta"], f'''<section class="hero"><div class="hero-photo">{img("inspiration-decoration-mediterraneenne", "(max-width:900px) 100vw, 64vw", True)}</div>
+page("index.html", p["titre"], p["meta"], f'''<section class="hero"><div class="hero-photo">{img("table-bois-relooking-decoration-interieur", "(max-width:900px) 100vw, 64vw", True)}</div>
 <div class="large"><div class="hero-txt"><h1>{p["h1"]}</h1><p>{ouv["c"][0][1]}</p>
 <div class="actions">{btn()}{tel("lien lien-clair")}</div><ul class="atouts"><li>Premier rendez-vous à domicile</li><li>Devis gratuit</li></ul></div></div></section>
+<section class="sec large"><div class="sec-tete"><h2>{prest["t"]}</h2>{corps(prest["c"])}</div>
+<ul class="sol">{"".join(tuile(s, x) for s, x in zip(SERVICES, prest["sous"]))}</ul></section>
+{defile()}
 {cote(ouv | {"c": ouv["c"][1:]}, True)}
 <section class="sec intro large"><div class="coupe intro-photo">{img("anne-sophie-oger-decoratrice-interieur", "(max-width:800px) 80vw, 480px")}</div>
 <div class="intro-txt"><h2>{bien["t"]}</h2>{corps(bien["c"])}</div></section>
-<section class="sec large serre"><div class="sec-tete"><h2>{prest["t"]}</h2>{corps(prest["c"])}</div>
-<ul class="sol">{"".join(tuile(s, x) for s, x in zip(SERVICES, prest["sous"]))}</ul></section>
 <section class="sec fond"><div class="large"><div class="sec-tete"><h2>{av["t"]}</h2>{corps(av["c"][:2])}</div>
 {paire(*HALLO, av["sous"][0])}{paire(*TABLE, av["sous"][1], inv=True)}<div class="av-fin">{corps(av["c"][2:])}</div></div></section>
 <section class="sec large"><div class="sec-tete"><h2>{insp["t"]}</h2>{corps(sans_b(insp["c"]))}</div>

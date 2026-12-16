@@ -216,3 +216,60 @@ body{font-size:16.5px}.large,.fil{width:calc(100% - 40px)}:root{--c:20px}
 @media(max-width:900px){.etapes.n3{grid-template-columns:1fr;gap:40px}}
 @media(max-width:600px){.l2{columns:1}.points.n5,.points.n4{grid-template-columns:1fr;gap:24px}.etapes.n3{gap:0}}
 .etapes .liste li{counter-increment:none}
+
+/* ===== ANIMATIONS, reprises du Gîte Spa Normandie =====
+   Sous html.anim : absentes si le visiteur a réduit les animations ou sans JavaScript. */
+.tete{transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.defile-tete{background:rgb(255 255 255/.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgb(20 35 92/.08)}
+.marque img{transition:scale .3s var(--ease)}.defile-tete .marque img{scale:.86}
+/* apparitions */
+.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),background-color .18s var(--ease)}
+.anim .rv.vu{opacity:1;transform:none}
+.anim .rv-img{transition:clip-path 1.2s cubic-bezier(.7,0,.2,1) var(--d,0s)}
+.anim .coupe.rv-img:not(.vu){clip-path:polygon(0 100%,calc(100% - var(--c)) 100%,100% 100%,100% 100%,var(--c) 100%,0 100%)}
+.anim .car-in.rv-img:not(.vu){clip-path:polygon(var(--c) 100%,calc(100% - var(--c)) 100%,100% 100%,100% 100%,calc(100% - var(--c)) 100%,var(--c) 100%,0 100%,0 100%)}
+.anim .rv-img img{transform:scale(1.18);transition:transform 1.6s var(--ease) var(--d,0s),scale .9s var(--ease)}
+.anim .rv-img.vu img{transform:none}
+/* haut de l'accueil : zoom lent, titre mot à mot */
+.anim .hero-photo{perspective:1100px;perspective-origin:50% 0}.anim .hero-photo img{transform-origin:50% 100%;animation:zoom-lent 18s ease-out both}
+@keyframes zoom-lent{from{scale:1.14}to{scale:1.02}}
+.anim .hero h1:not(.mots){opacity:0;animation:monte .8s var(--ease) 1.2s forwards}
+.anim .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em 0 .12em;margin:-.06em 0 -.12em}
+.anim .hero h1 .w>span{display:inline-block;transform:translateY(125%);animation:mot .9s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--i)*.08s) forwards}
+@keyframes mot{to{transform:none}}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.anim .hero-txt>p,.anim .hero-txt>.actions,.anim .hero-txt>.atouts,.anim :is(.p-hero-txt,.p-tete)>*{animation:monte .9s var(--ease) both}
+.anim .hero-txt>p{animation-delay:.75s}.anim .hero-txt>.actions{animation-delay:.95s}.anim .hero-txt>.atouts{animation-delay:1.15s}
+.anim :is(.p-hero-txt,.p-tete)>h1{animation-delay:.1s}.anim :is(.p-hero-txt,.p-tete)>.chapo{animation-delay:.3s}.anim .p-hero-txt>.actions{animation-delay:.5s}
+.anim .p-hero-photo .coupe{animation:rideau 1.3s cubic-bezier(.7,0,.2,1) .2s backwards}
+@keyframes rideau{from{clip-path:polygon(0 100%,calc(100% - var(--c)) 100%,100% 100%,100% 100%,var(--c) 100%,0 100%)}}
+/* cabochons et étapes */
+.anim .pose .car::after{scale:0;transition:scale .5s cubic-bezier(.3,1.6,.5,1) .9s}.anim .pose.vu .car::after{scale:1}
+.anim .etapes.pose>li::before{scale:0;transition:scale .5s cubic-bezier(.3,1.6,.5,1) var(--e)}
+.anim .etapes.pose>li::after{clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.6,0,.2,1) calc(var(--e) + .25s)}
+.anim .etapes.pose>li>*{opacity:0;translate:0 8px;transition:opacity .6s var(--ease) var(--e),translate .6s var(--ease) var(--e)}
+.etapes>li{--e:.2s}.etapes>li:nth-child(2){--e:.6s}.etapes>li:nth-child(3){--e:1s}.etapes>li:nth-child(4){--e:1.4s}
+.anim .etapes.vu>li::before{scale:1}.anim .etapes.vu>li::after{clip-path:inset(0)}.anim .etapes.vu>li>*{opacity:1;translate:none}
+/* bandeau défilant */
+.defile{position:relative;background:var(--citron);color:var(--nuit);overflow:hidden}
+.defile-in,.defile ul{display:flex}.defile-in{width:max-content}.defile ul[aria-hidden]{display:none}
+.defile li{display:flex;align-items:center;white-space:nowrap;padding:16px 0 16px 36px;font:400 21px/1.3 var(--titre)}
+.defile li::after{content:"";width:11px;height:11px;margin-left:36px;background:var(--cobalt);transform:rotate(45deg)}
+html:not(.anim) .defile-in,html:not(.anim) .defile ul{width:auto;flex-wrap:wrap}
+.anim .defile-in{animation:defile 45s linear infinite}.anim .defile ul[aria-hidden]{display:flex}
+.anim .defile:hover .defile-in,.defile.stop .defile-in{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(-50%)}}
+.defile-b{display:none;position:absolute;right:0;top:0;bottom:0;width:56px;border:0;background:var(--citron);cursor:pointer;place-items:center}.anim .defile-b{display:grid}
+.defile-b span{width:12px;height:14px;border:solid var(--nuit);border-width:0 4px}.stop .defile-b span{width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--nuit)}
+.defile-b:focus-visible{outline-offset:-6px}
+/* les photos agrandies ne doivent pas élargir la page sur mobile */
+.coupe,.car-in,.hero-photo{overflow:hidden}
+/* survol des photos */
+.coupe img,.car-in img{transition:scale .9s var(--ease)}
+@media(hover:hover){.anim .coupe:hover img,.anim .duo:hover .car-in img{scale:1.06}}
+/* barre de devis sur mobile */
+.m-devis{display:none}
+@media(max-width:640px){.m-devis{display:flex;gap:8px;position:fixed;z-index:15;left:0;right:0;bottom:0;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:rgb(255 255 255/.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgb(20 35 92/.12);transform:translateY(110%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.m-devis.vue{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}.m-devis .btn{flex:1}.m-tel{display:grid;place-items:center;width:52px;border:2px solid var(--cobalt)}
+.defile li{font-size:18px;padding:12px 0 12px 24px}.defile li::after{margin-left:24px}}
+@media print{.anim .rv,.anim .etapes>li>*{opacity:1!important;transform:none!important}.anim .rv-img{clip-path:none!important}}
