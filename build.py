@@ -190,7 +190,7 @@ def tuile(s, x):
     plus = f'<div class="car car-plus"><div class="car-in">{img("table-ete-sous-tonnelle", "420px")}</div></div>' if s["cle"] == "terrasse" else ""
     return f'''<li class="duo"><div class="car"><div class="car-in">{img(s["photo"], "(max-width:600px) 92vw, (max-width:1040px) 50vw, 420px")}</div></div>
 <div class="car"><a class="car-in car-txt" href="{lien(b)}"><h3>{x["t"]}</h3>{corps(sans_b(x["c"]))}<span class="voir">{b}</span></a></div>{plus}</li>'''
-page("index.html", p["titre"], p["meta"], f'''<section class="hero"><div class="hero-photo">{img("table-bois-relooking-decoration-interieur", "(max-width:900px) 100vw, 64vw", True)}</div>
+page("index.html", p["titre"], p["meta"], f'''<section class="hero"><div class="hero-photo"><div class="tri">{"".join(f'<div>{img(n, "(max-width:900px) 45vw, 34vw", True)}</div>' for n in ("ambiance-chambre-beige-lin", "ambiance-entree-console-bois", "ambiance-salon-blanc-tableau-colore"))}</div><span class="credit">Image d’ambiance</span></div>
 <div class="large"><div class="hero-txt"><h1>{p["h1"]}</h1><p>{ouv["c"][0][1]}</p>
 <div class="actions">{btn()}{tel("lien lien-clair")}</div><ul class="atouts"><li>Premier rendez-vous à domicile</li><li>Devis gratuit</li></ul></div></div></section>
 <section class="sec large"><div class="sec-tete"><h2>{prest["t"]}</h2>{corps(prest["c"])}</div>

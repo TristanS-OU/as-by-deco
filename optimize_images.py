@@ -14,7 +14,7 @@ for f in sorted(SRC.glob("*.jpg")):
     sizes[f.stem] = {"w": w, "h": h, "widths": widths}
     for tw in widths:
         run("-i", str(f), "-vf", f"scale={tw}:-2", "-c:v", "libwebp", "-quality", "78", "-compression_level", "6", str(OUT / f"{f.stem}-{tw}.webp"))
-run("-i", str(SRC / "inspiration-decoration-mediterraneenne.jpg"), "-vf", "crop=1440:756:0:160,scale=1200:630", "-q:v", "3", str(H / "assets/partage.jpg"))
+run("-i", str(SRC / "accueil-triptyque-original.webp"), "-vf", "crop=1502:789:245:0,scale=1200:630:flags=lanczos", "-q:v", "3", str(H / "assets/partage.jpg"))
 for n, s in (("favicon-32.png", 32), ("apple-touch-icon.png", 180), ("logo.png", 150)):
     run("-i", str(H / "images/logo-instagram.jpg"), "-vf", f"scale={s}:{s}:flags=lanczos", str(H / "assets" / n))
 (OUT / "sizes.json").write_text(json.dumps(sizes, indent=1))

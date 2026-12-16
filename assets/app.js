@@ -31,7 +31,7 @@
   // accueil : la photo s'enfonce en perspective au défilement, le texte s'éloigne (grand écran seulement)
   const hero = $('.hero'), grand = matchMedia('(min-width:901px)');
   if (hero && ANIM) auDefil(() => {
-    const im = $('.hero-photo img'), tx = $('.hero-txt');
+    const im = $('.hero-photo .tri'), tx = $('.hero-txt');
     const p = grand.matches ? Math.min(Math.max(scrollY / hero.offsetHeight, 0), 1) : 0;
     im.style.transform = p ? `translate3d(0,${(p * 28).toFixed(2)}%,0) scale(${(1 + p * .16).toFixed(4)}) rotateX(${(p * 9).toFixed(2)}deg)` : '';
     tx.style.transform = p ? `translate3d(0,${(-p * 90).toFixed(1)}px,0)` : '';

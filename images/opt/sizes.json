@@ -1,4 +1,31 @@
 {
+ "ambiance-chambre-beige-lin": {
+  "w": 652,
+  "h": 788,
+  "widths": [
+   360,
+   640,
+   652
+  ]
+ },
+ "ambiance-entree-console-bois": {
+  "w": 672,
+  "h": 788,
+  "widths": [
+   360,
+   640,
+   672
+  ]
+ },
+ "ambiance-salon-blanc-tableau-colore": {
+  "w": 652,
+  "h": 788,
+  "widths": [
+   360,
+   640,
+   652
+  ]
+ },
  "amenagement-decoration-terrasse": {
   "w": 720,
   "h": 856,
