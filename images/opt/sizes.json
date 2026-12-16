@@ -1,0 +1,234 @@
+{
+ "amenagement-decoration-terrasse": {
+  "w": 720,
+  "h": 856,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "anne-sophie-oger-decoratrice-interieur": {
+  "w": 1440,
+  "h": 1800,
+  "widths": [
+   360,
+   640,
+   960,
+   1440
+  ]
+ },
+ "buffet-vert-campagne-chic": {
+  "w": 640,
+  "h": 1070,
+  "widths": [
+   360,
+   640
+  ]
+ },
+ "cheminee-restaurant-avant-decoration": {
+  "w": 720,
+  "h": 956,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "cuisine-ouverte-jardin-table-bois": {
+  "w": 640,
+  "h": 848,
+  "widths": [
+   360,
+   640
+  ]
+ },
+ "decoration-baby-shower-buffet": {
+  "w": 720,
+  "h": 538,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "decoration-baby-shower-macarons": {
+  "w": 720,
+  "h": 538,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "decoration-baby-shower-rose-vert": {
+  "w": 720,
+  "h": 538,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "decoration-baby-shower-salle-ballons": {
+  "w": 720,
+  "h": 538,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "decoration-console-bleu-blanc": {
+  "w": 1440,
+  "h": 900,
+  "widths": [
+   360,
+   640,
+   960,
+   1440
+  ]
+ },
+ "decoration-console-miroir-dore": {
+  "w": 720,
+  "h": 1070,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "decoration-cuisine-verte-bois": {
+  "w": 360,
+  "h": 478,
+  "widths": [
+   360
+  ]
+ },
+ "decoration-etagere-bleue": {
+  "w": 640,
+  "h": 476,
+  "widths": [
+   360,
+   640
+  ]
+ },
+ "decoration-halloween-cheminee-marbre": {
+  "w": 720,
+  "h": 956,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "decoration-halloween-restaurant-castelginest": {
+  "w": 720,
+  "h": 956,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "decoration-salle-a-manger-rose": {
+  "w": 720,
+  "h": 1130,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "douche-carrelage-bleu": {
+  "w": 360,
+  "h": 478,
+  "widths": [
+   360
+  ]
+ },
+ "entree-sol-bois-suspensions": {
+  "w": 360,
+  "h": 478,
+  "widths": [
+   360
+  ]
+ },
+ "inspiration-decoration-mediterraneenne": {
+  "w": 1440,
+  "h": 1020,
+  "widths": [
+   360,
+   640,
+   960,
+   1440
+  ]
+ },
+ "plan-3d-reorganisation-interieur": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   360,
+   640
+  ]
+ },
+ "rangement-dressing-organisation": {
+  "w": 720,
+  "h": 870,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "rangement-placard-paniers-boites": {
+  "w": 630,
+  "h": 840,
+  "widths": [
+   360,
+   630
+  ]
+ },
+ "salle-a-manger-rose-cuivre-fleurs": {
+  "w": 360,
+  "h": 534,
+  "widths": [
+   360
+  ]
+ },
+ "table-bois-avant-remise-en-etat": {
+  "w": 720,
+  "h": 660,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "table-bois-relooking-decoration-interieur": {
+  "w": 720,
+  "h": 660,
+  "widths": [
+   360,
+   640,
+   720
+  ]
+ },
+ "table-ete-sous-tonnelle": {
+  "w": 716,
+  "h": 1270,
+  "widths": [
+   360,
+   640,
+   716
+  ]
+ },
+ "verre-bleu-pichet-motifs": {
+  "w": 640,
+  "h": 640,
+  "widths": [
+   360,
+   640
+  ]
+ }
+}
