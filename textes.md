@@ -58,16 +58,12 @@ Je vous aide à aménager et décorer votre terrasse ou votre balcon en tenant c
 Mobilier, plantes, textiles, couleurs et luminaires : nous imaginons ensemble un extérieur agréable à vivre.
 > Découvrir l'aménagement de terrasse et balcon
 
-## Avant / après : découvrez mes réalisations
+## Avant / après : imaginez la transformation
 Une transformation réussie ne nécessite pas toujours de gros travaux. Quelques idées, un nouvel agencement ou une décoration adaptée peuvent parfois changer complètement l'apparence d'un espace.
-Découvrez quelques réalisations d'AS By Déco.
-### Halloween au restaurant
-La cheminée du restaurant Les Jardins de Castelginest avant et après sa décoration pour Halloween. Un chaudron lumineux, des bougies noires et des feuilles d'automne ont permis de créer une ambiance originale et immersive.
-### Une table retrouve une seconde vie
-Cette table en bois présentait un plateau taché. Après sa remise en état, elle a retrouvé sa place dans un salon en devenant une table basse.
+Les images ci-dessous sont des simulations : des exemples de ce qu'il est possible d'imaginer ensemble.
 ---
-Chaque réalisation montre qu'il est possible de donner une nouvelle vie à un meuble, à une pièce ou à un espace grâce à des idées adaptées.
-> Voir toutes mes réalisations
+Chaque pièce peut évoluer grâce à des idées adaptées à ses volumes, à vos meubles et à votre budget.
+> Voir tous les avant / après
 
 ## Quelle ambiance vous ressemble ?
 Vous aimez les intérieurs méditerranéens, les associations de bleu et de blanc, les touches de rose ou l'esprit campagne chic ?
@@ -197,11 +193,6 @@ Campagne chic, bord de mer, ambiance méditerranéenne, décoration colorée ou 
 Je pars de ce que vous aimez, de vos habitudes et des meubles auxquels vous tenez.
 L'objectif n'est pas d'imposer une tendance, mais de créer un intérieur agréable, harmonieux et personnel.
 
-## Une table retrouve une seconde vie
-Cette table en bois présentait un plateau taché. Après sa remise en état, elle a retrouvé sa place dans un salon comme table basse.
-Une belle illustration de ce qu'il est possible de faire en valorisant l'existant plutôt qu'en remplaçant systématiquement les meubles.
-> Voir les réalisations
-
 ## Questions fréquentes sur la décoration d'intérieur
 ### Dois-je remplacer tous mes meubles ?
 Non. Je peux partir de votre mobilier existant et compléter votre décoration avec quelques accessoires ou éléments bien choisis. Un meuble ancien peut également être remis en valeur.
@@ -294,7 +285,7 @@ Une réorganisation peut être utile dans de nombreuses situations :
 ## Repenser l'espace avant de déplacer les meubles
 Je prends en compte la surface, la forme de la pièce, les ouvertures, les passages et l'utilisation souhaitée.
 Nous réfléchissons ensemble à la meilleure disposition possible pour améliorer la circulation et rendre chaque espace plus pratique.
-Un plan en 3D, comme celui présenté dans cette page, peut permettre de comparer plusieurs dispositions avant de déplacer les meubles.
+Un plan en 3D peut permettre de comparer plusieurs dispositions avant de déplacer les meubles.
 L'objectif est de visualiser les possibilités et de choisir une organisation qui correspond à votre mode de vie.
 
 ## Une réorganisation adaptée aux petits et grands espaces
@@ -474,46 +465,14 @@ Je me déplace à domicile à Toulouse et dans les environs pour imaginer avec v
 > Demander un devis gratuit
 
 @ realisations
-titre: Réalisations décoration intérieure | AS By Déco Toulouse
-meta: Découvrez les réalisations d'AS By Déco : décoration intérieure, relooking de meubles, décoration événementielle et transformations avant/après à Toulouse et alentours.
-# Mes réalisations en décoration intérieure et événementielle
+titre: Avant / après décoration intérieure | AS By Déco Toulouse
+meta: Huit simulations avant / après : home staging, chambre, cuisine, salon, dressing, réorganisation, balcon et table de fête. Imaginez la transformation chez vous.
+# Avant / après : imaginez la transformation de votre intérieur
 
-## Découvrez les réalisations d'AS By Déco
-Chaque projet est une nouvelle occasion de transformer un espace, de créer une ambiance ou de donner une seconde vie à un meuble.
-Je suis Anne-Sophie Oger, décoratrice d'intérieur à Toulouse. À travers ces réalisations, je vous invite à découvrir quelques exemples de mon travail en décoration intérieure, décoration événementielle et mise en valeur d'objets.
-Vous trouverez ici des projets variés, réalisés selon les lieux, les envies et les besoins de chacun.
-Les nouveaux projets et les coulisses de mon activité sont également à retrouver sur Instagram : @asbydeco.
-
-## Une maison réaménagée et décorée
-Une maison pensée autour de matériaux et de couleurs qui créent une ambiance chaleureuse.
-Façades vertes et bois dans la cuisine ouverte sur le jardin, sols clairs et douche habillée de carrelage bleu : différents éléments se répondent pour donner une identité à l'ensemble.
-Prestation associée : décoration d'intérieur.
-> Découvrir la décoration d'intérieur
-
-## Halloween au restaurant Les Jardins de Castelginest
-La cheminée du restaurant Les Jardins de Castelginest avant et après sa décoration pour Halloween.
-Un chaudron lumineux, des bougies noires et des feuilles d'automne ont été associés pour créer une ambiance originale et immersive.
-Cette réalisation montre comment une mise en scène adaptée peut transformer un espace et lui donner une atmosphère particulière à l'occasion d'un événement.
-Prestation associée : décoration événementielle.
-> Découvrir la décoration événementielle
-
-## Une table retrouve une seconde vie
-Cette table en bois présentait un plateau taché. Après sa remise en état, elle a retrouvé sa place dans un salon comme table basse.
-Une transformation qui montre qu'un meuble existant peut retrouver toute sa place dans un intérieur grâce à une nouvelle mise en valeur.
-Prestation associée : décoration d'intérieur.
-> Découvrir la décoration d'intérieur
-
-## Une baby shower aux couleurs douces
-Roses blanches, macarons, ballons et gâteau de couches : une harmonie de rose et de vert pour créer une décoration douce et festive à l'occasion d'une baby shower.
-Chaque élément participe à l'ambiance et à la mise en scène de l'événement.
-Prestation associée : décoration événementielle.
-> Découvrir la décoration événementielle
-
-## Des petits décors qui changent l'ambiance
-Une étagère habillée dans un camaïeu de bleu et une cheminée en marbre décorée de dentelle pour Halloween.
-Quelques éléments décoratifs bien choisis peuvent suffire à apporter une nouvelle personnalité à un espace.
-Prestation associée : décoration d'intérieur.
-> Découvrir la décoration d'intérieur
+## Des exemples de transformations possibles
+Voici huit exemples pour vous aider à vous projeter : un même lieu, avant puis après une intervention de décoration, de rangement ou de mise en scène.
+Ces images sont des simulations. Elles illustrent des pistes possibles et ne représentent pas des chantiers réalisés.
+Chaque projet réel est pensé selon votre intérieur, vos goûts et votre budget.
 
 ## Votre intérieur sera peut-être le prochain ?
 Vous avez une pièce à transformer, un meuble à remettre en valeur ou un événement à décorer ?
@@ -523,14 +482,14 @@ Je me déplace à domicile à Toulouse et dans les environs. Le premier rendez-v
 
 @ inspirations
 titre: Inspirations déco et idées d'intérieur | AS By Déco Toulouse
-meta: Découvrez des inspirations déco : ambiance méditerranéenne, bleu et blanc, rose, campagne chic et rangement. Trouvez des idées pour votre intérieur avec AS By Déco.
+meta: Découvrez des inspirations déco : Méditerranée, terre cuite, vert sauge et bois, rose tendre et rangement. Trouvez des idées pour votre intérieur avec AS By Déco.
 # Inspirations décoration : trouvez l'ambiance qui vous ressemble
 
 ## Des inspirations pour imaginer votre intérieur
 Vous aimez certaines couleurs, matières ou ambiances, mais vous ne savez pas toujours comment les intégrer chez vous ?
 Cette page rassemble différentes inspirations pour vous aider à trouver votre style et à imaginer votre futur intérieur.
 Je suis Anne-Sophie Oger, décoratrice d'intérieur à Toulouse. Vous pouvez me présenter les ambiances qui vous plaisent lors de notre premier rendez-vous à domicile. Nous verrons ensemble comment les adapter à votre pièce, à vos goûts et à votre budget.
-Pour découvrir des projets réellement réalisés, rendez-vous également sur la page Réalisations.
+Pour voir des exemples de transformations, rendez-vous aussi sur la page Avant / après.
 
 ## Esprit Méditerranée
 Des murs clairs, de la terre cuite, du bleu franc et une touche de jaune : l'esprit méditerranéen évoque la lumière, la chaleur et les matières naturelles.
@@ -538,26 +497,26 @@ Cette ambiance peut aussi bien trouver sa place dans un salon que sur une terras
 Prestation associée : aménagement de terrasse et balcon.
 > Découvrir la terrasse et le balcon
 
-## Bleu et blanc
-Vases, vaisselle et objets décoratifs dans les mêmes tonalités : le bleu et le blanc permettent de créer une ambiance fraîche et harmonieuse.
-C'est une manière simple de faire évoluer une pièce grâce aux accessoires, sans nécessairement changer tout le mobilier.
-Prestation associée : décoration d'intérieur.
-> Découvrir la décoration
-
-## Rose et fleurs
-Un mur vieux rose, des bouquets et des chaises dépareillées : le rose peut créer une ambiance élégante lorsqu'il est associé au bois et au cuivre.
-Cette association permet d'apporter de la douceur et de la personnalité à une pièce.
+## Terre cuite et tons chauds
+Un mur terre cuite, des textiles naturels et une touche de bleu nuit : une seule couleur bien placée peut changer toute l'atmosphère d'une pièce.
+Les meubles que vous possédez déjà peuvent ainsi être mis en valeur autrement.
 Prestation associée : conseil en décoration.
 > Découvrir le conseil déco
 
-## Campagne chic et couleurs
-Un buffet repeint, des cadres posés et des vases colorés : l'esprit campagne chic permet de faire cohabiter les meubles anciens et les accessoires plus contemporains.
-Les meubles qui ont une histoire peuvent ainsi trouver facilement leur place dans une décoration renouvelée.
+## Vert sauge et bois
+Un vert doux, du bois clair et quelques touches de laiton : cette association apporte du calme à une cuisine comme à un salon.
+Repeindre des façades ou changer des textiles suffit parfois à renouveler une pièce.
 Prestation associée : décoration d'intérieur.
 > Découvrir la décoration
 
+## Rose tendre et fleurs
+Une nappe claire, de la vaisselle rose, des bouquets et quelques ballons pastel : une table de fête douce et coordonnée.
+Ces couleurs conviennent à une baby shower comme à un anniversaire.
+Prestation associée : décoration événementielle.
+> Découvrir la décoration événementielle
+
 ## Tout à sa place
-Paniers, boîtes étiquetées et vêtements rangés par couleur : un espace organisé peut aussi être agréable à regarder.
+Paniers, boîtes et vêtements bien rangés : un espace organisé peut aussi être agréable à regarder.
 Le rangement permet de gagner de la place, de retrouver plus facilement ses affaires et de profiter d'un intérieur plus fonctionnel.
 Prestation associée : rangement et désencombrement.
 > Découvrir le rangement

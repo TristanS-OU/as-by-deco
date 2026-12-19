@@ -3,7 +3,7 @@
 import datetime, html, json, pathlib, re, sys
 H = pathlib.Path(__file__).parent
 sys.path.insert(0, str(H))
-from contenu import ALTS, CONFIG as C, SERVICES
+from contenu import ALTS, CONFIG as C, PAIRES, SERVICES
 for a in sys.argv[1:]:
     k, _, v = a.partition("="); C[k] = v
 DOM = C["DOMAINE"].rstrip("/")
@@ -13,7 +13,7 @@ V = str(int(max((H / "assets" / f).stat().st_mtime for f in ("style.css", "app.j
 DEVIS = "devis-gratuit.html"
 S = {s["cle"]: s for s in SERVICES}
 LIENS = {k: (s["fichier"], s["nom"], s["court"]) for k, s in S.items()} | {
- "realisations": ("realisations.html", "Réalisations", "Des projets terminés et des transformations avant / après."),
+ "realisations": ("realisations.html", "Avant / après", "Des simulations pour imaginer la transformation."),
  "inspirations": ("inspirations.html", "Inspirations", "Des ambiances et des couleurs pour trouver votre style."),
  "accueil": ("./", "Accueil", "Les 7 prestations d'AS By Déco en un coup d'œil.")}
 
@@ -106,7 +106,7 @@ def page(fichier, titre, meta, corps, data=(), index=True):
 <nav id="menu" class="menu" aria-label="Navigation principale"><ul>
 <li><a href="./"{cur("index.html")}>Accueil</a></li>
 <li class="a-sous"><button class="sous-btn" aria-expanded="false" aria-controls="sous">Services</button><ul id="sous" class="sous">{serv}</ul></li>
-<li><a href="realisations.html"{cur("realisations.html")}>Réalisations</a></li>
+<li><a href="realisations.html"{cur("realisations.html")}>Avant / après</a></li>
 <li><a href="inspirations.html"{cur("inspirations.html")}>Inspirations</a></li>
 <li><a href="a-propos.html"{cur("a-propos.html")}>À propos</a></li>
 <li class="menu-tel">{tel()}</li>
@@ -117,7 +117,7 @@ def page(fichier, titre, meta, corps, data=(), index=True):
 <div><p class="pied-nom">Anne-Sophie Oger<br>AS By Déco</p><p>Décoratrice d’intérieur à Toulouse et dans ses environs, je vous accompagne dans vos projets de décoration, d’aménagement, de rangement et de valorisation de votre intérieur.</p><p>Premier rendez-vous à domicile et devis gratuit.</p></div>
 <div><h2>Mes prestations</h2><ul>{serv.replace(">Terrasse et", ">Aménagement de terrasse et")}</ul></div>
 <div><h2>Contact</h2><ul><li>{tel()}</li><li><a class="lien" href="mailto:{C["EMAIL"]}">{ic("mail")}<span>{C["EMAIL"]}</span></a></li><li><a class="lien" href="{C["INSTAGRAM"]}" rel="noopener">{ic("insta")}<span>@asbydeco</span></a></li><li>Zone d’intervention : Toulouse et ses environs.</li></ul></div>
-</div><div class="large pied-bas"><span>© {datetime.date.today().year} Anne-Sophie Oger, AS By Déco</span><a href="mentions-legales.html">Mentions légales et confidentialité</a></div></footer>
+</div><div class="large pied-bas"><span>Les avant / après sont des simulations : des exemples de transformations possibles.</span><span>© {datetime.date.today().year} Anne-Sophie Oger, AS By Déco</span><a href="mentions-legales.html">Mentions légales et confidentialité</a></div></footer>
 {"" if fichier in (DEVIS, "404.html") else f'<div class="m-devis">{btn()}<a class="m-tel" href="tel:{C["TEL_INT"]}" aria-label="Appeler le {C["TEL"]}">{ic("tel")}</a></div>'}
 <script src="assets/app.js?v={V}" defer></script>
 </body></html>'''
@@ -126,7 +126,7 @@ def page(fichier, titre, meta, corps, data=(), index=True):
 PAGES = []
 
 # ---------- Blocs
-CIBLES = {"Découvrir mon parcours": "a-propos.html", "Voir toutes mes réalisations": "realisations.html", "Voir les réalisations": "realisations.html", "Voir les inspirations": "inspirations.html",
+CIBLES = {"Découvrir mon parcours": "a-propos.html", "Voir tous les avant / après": "realisations.html", "Voir toutes mes réalisations": "realisations.html", "Voir les réalisations": "realisations.html", "Voir les inspirations": "inspirations.html",
  "Découvrir le conseil déco": "conseil", "Découvrir la décoration d'intérieur": "decoration", "Découvrir la décoration": "decoration", "Découvrir le rangement et le désencombrement": "rangement",
  "Découvrir le rangement": "rangement", "Découvrir la réorganisation intérieure": "reorganisation", "Découvrir la décoration événementielle": "evenements", "Découvrir le home staging": "home-staging",
  "Découvrir l'aménagement de terrasse et balcon": "terrasse", "Découvrir la terrasse et le balcon": "terrasse"}
@@ -154,11 +154,14 @@ def grille(s, cls):
     return f'<section class="sec large"><div class="sec-tete"><h2>{s["t"]}</h2>{corps(s["c"])}</div><{tag} class="{cls} n{len(s["sous"])}">' + "".join(f'<li><h3>{x["t"]}</h3>{corps(x["c"])}</li>' for x in s["sous"]) + f"</{tag}></section>"
 def paire(avant, apres, s, inv=False, niveau="h3"):
     return f'''<div class="paire{" inv" if inv else ""}"><div class="paire-photos">
-<figure class="av coupe">{img(avant, "(max-width:800px) 42vw, 320px")}<figcaption>Avant</figcaption></figure>
-<figure class="ap coupe">{img(apres, "(max-width:800px) 56vw, 440px")}<figcaption>Après</figcaption></figure></div>
+<figure class="av coupe">{img(avant, "(max-width:600px) 92vw, 400px")}<figcaption>Avant</figcaption></figure>
+<figure class="ap coupe">{img(apres, "(max-width:600px) 92vw, 400px")}<figcaption>Après</figcaption></figure><p class="simu">Simulation : exemple de transformation possible</p></div>
 <div class="paire-txt"><{niveau}>{s["t"]}</{niveau}>{corps(s["c"])}</div></div>'''
-def solo(s, n, inv=False):
-    return f'<section class="sec fond"><div class="large"><div class="paire{" inv" if inv else ""}"><div class="solo coupe">{img(n, "(max-width:800px) 90vw, 480px")}</div><div class="paire-txt"><h2>{s["t"]}</h2>{corps(s["c"])}</div></div></div></section>'
+def avap(n, s=None, inv=False, niveau="h2"):
+    s = s or {"t": PAIRES[n][0], "c": [("p", PAIRES[n][1])]}
+    return paire(f"{n}-avant", f"{n}-apres", s, inv, niveau)
+def bloc_paires(*paires):
+    return f'<section class="sec fond"><div class="large">{"".join(paires)}</div></section>'
 def questions(s):
     return f'<section class="sec large deux"><div class="sec-tete"><h2>{s["t"]}</h2></div>{faq_html(fq(s))}</section>'
 def fin(s, q="", insta=False, mail=False):
@@ -167,16 +170,13 @@ def fin(s, q="", insta=False, mail=False):
 <div class="fin-cta">{btn(b, q)}{tel("lien lien-clair")}{MAIL("lien lien-clair") if mail else ""}{INSTA("lien lien-clair") if insta else ""}<p>Premier rendez-vous à domicile, devis gratuit</p></div></div></section>'''
 def aussi(cles):
     return '<section class="sec large serre"><h2 class="h-petit">À découvrir aussi</h2><ul class="autres">' + "".join('<li><a href="{}"><b>{}</b><span>{}</span></a></li>'.format(*LIENS[k]) for k in cles) + "</ul></section>"
-def tete(p, s, photo, q="", amb=False):  # haut de page : h1, premier paragraphe, photo ; puis la suite du texte
+def tete(p, s, photo, q=""):  # haut de page : h1, premier paragraphe, photo ; puis la suite du texte
     c = [x for x in s["c"] if x[0] != "b"]
     return f'''<section class="large p-hero"><div class="p-hero-txt"><h1>{p["h1"]}</h1><p class="chapo">{c[0][1]}</p><div class="actions">{btn(q=q)}{tel()}</div></div>
-<figure class="p-hero-photo"><div class="coupe">{img(photo, "(max-width:900px) 92vw, 560px", True)}</div>{"<figcaption>Image d'ambiance</figcaption>" if amb else ""}</figure></section>
+<figure class="p-hero-photo"><div class="coupe">{img(photo, "(max-width:900px) 92vw, 600px", True)}</div><figcaption>Image de simulation</figcaption></figure></section>
 {cote(s | {"c": c[1:]}, True)}'''
 def tete_simple(p, s):
     return f'<div class="large p-tete"><h1>{p["h1"]}</h1><p class="chapo">{s["c"][0][1]}</p></div>{cote(s | {"c": s["c"][1:]}, True)}'
-
-HALLO = ("cheminee-restaurant-avant-decoration", "decoration-halloween-restaurant-castelginest")
-TABLE = ("table-bois-avant-remise-en-etat", "table-bois-relooking-decoration-interieur")
 
 # ---------- Accueil
 ATOUTS = ("Premier rendez-vous à domicile", "Devis gratuit", "Tous les styles", "Toulouse et ses environs", "Vos meubles ont leur place", "Petits et grands espaces", "Particuliers, restaurants et commerces")
@@ -187,60 +187,58 @@ p = T["accueil"]; ouv, bien, prest, av, insp, et, zone, faq, clo = p["sec"]
 sans_b = lambda c: [x for x in c if x[0] != "b"]
 def tuile(s, x):
     b = next(v for k, v in x["c"] if k == "b")
-    plus = f'<div class="car car-plus"><div class="car-in">{img("table-ete-sous-tonnelle", "420px")}</div></div>' if s["cle"] == "terrasse" else ""
+    plus = f'<div class="car car-plus"><div class="car-in">{img("chambre-apres", "420px")}</div></div>' if s["cle"] == "terrasse" else ""
     return f'''<li class="duo"><div class="car"><div class="car-in">{img(s["photo"], "(max-width:600px) 92vw, (max-width:1040px) 50vw, 420px")}</div></div>
 <div class="car"><a class="car-in car-txt" href="{lien(b)}"><h3>{x["t"]}</h3>{corps(sans_b(x["c"]))}<span class="voir">{b}</span></a></div>{plus}</li>'''
-page("index.html", p["titre"], p["meta"], f'''<section class="hero"><div class="hero-photo"><div class="tri">{"".join(f'<div>{img(n, "(max-width:900px) 45vw, 34vw", True)}</div>' for n in ("ambiance-chambre-beige-lin", "ambiance-entree-console-bois", "ambiance-salon-blanc-tableau-colore"))}</div><span class="credit">Image d’ambiance</span></div>
+page("index.html", p["titre"], p["meta"], f'''<section class="hero"><div class="hero-photo"><div class="tri">{"".join(f'<div>{img(n, "(max-width:900px) 45vw, 34vw", True)}</div>' for n in ("ambiance-chambre-beige-lin", "ambiance-entree-console-bois", "ambiance-salon-blanc-tableau-colore"))}</div><span class="credit">Image d’ambiance, photos Freepik</span></div>
 <div class="large"><div class="hero-txt"><h1>{p["h1"]}</h1><p>{ouv["c"][0][1]}</p>
 <div class="actions">{btn()}{tel("lien lien-clair")}</div><ul class="atouts"><li>Premier rendez-vous à domicile</li><li>Devis gratuit</li></ul></div></div></section>
 <section class="sec large"><div class="sec-tete"><h2>{prest["t"]}</h2>{corps(prest["c"])}</div>
 <ul class="sol">{"".join(tuile(s, x) for s, x in zip(SERVICES, prest["sous"]))}</ul></section>
 {defile()}
 {cote(ouv | {"c": ouv["c"][1:]}, True)}
-<section class="sec intro large"><div class="coupe intro-photo">{img("anne-sophie-oger-decoratrice-interieur", "(max-width:800px) 80vw, 480px")}</div>
+<section class="sec intro large"><div class="coupe intro-photo">{img("reorganisation-apres", "(max-width:800px) 92vw, 500px")}</div>
 <div class="intro-txt"><h2>{bien["t"]}</h2>{corps(bien["c"])}</div></section>
 <section class="sec fond"><div class="large"><div class="sec-tete"><h2>{av["t"]}</h2>{corps(av["c"][:2])}</div>
-{paire(*HALLO, av["sous"][0])}{paire(*TABLE, av["sous"][1], inv=True)}<div class="av-fin">{corps(av["c"][2:])}</div></div></section>
+{avap("salon-staging", niveau="h3")}{avap("cuisine", inv=True, niveau="h3")}{avap("chambre", niveau="h3")}<div class="av-fin">{corps(av["c"][2:])}</div></div></section>
 <section class="sec large"><div class="sec-tete"><h2>{insp["t"]}</h2>{corps(sans_b(insp["c"]))}</div>
-<div class="trio amb amb3">{"".join(map(fig, ("amenagement-decoration-terrasse", "decoration-console-miroir-dore", "buffet-vert-campagne-chic")))}</div><div class="apres-trio">{corps([x for x in insp["c"] if x[0] == "b"])}</div></section>
+<div class="trio amb amb3">{"".join(map(fig, ("balcon-apres", "salon-deco-apres", "dressing-apres")))}</div><div class="apres-trio">{corps([x for x in insp["c"] if x[0] == "b"])}</div></section>
 <div class="serre-haut">{grille(et, "etapes suite-etapes")}</div>
 {cote(zone, True)}{questions(faq)}{fin(clo, mail=True)}''', [BIZ, PERS, ld_faq(fq(faq))])
 
 # ---------- Prestations : l'ordre des sections suit textes.md
 def milieu(cle, s):
-    if cle == "conseil": return cote(s[0]) + f'<div class="serre-haut">{colonnes(s[1:3])}</div>'
-    if cle == "decoration": return grille(s[0], "etapes") + f'<div class="serre-haut">{cote(s[1])}</div><section class="sec fond"><div class="large">{paire(*TABLE, s[2], niveau="h2")}</div></section>'
-    if cle == "rangement": return cote(s[0]) + f'<div class="serre-haut">{cote(s[1])}</div>' + solo(s[2], "rangement-dressing-organisation") + cote(s[3])
-    if cle == "reorganisation": return cote(s[0]) + f'<div class="serre-haut">{colonnes(s[1:4])}</div>'
-    if cle == "evenements": return grille(s[0], "points") + f'<section class="sec fond"><div class="large">{paire(*HALLO, s[1], niveau="h2")}</div></section>' + cote(s[2]) + '<div class="large bas"><div class="trio">' + "".join(map(fig, ("decoration-baby-shower-salle-ballons", "decoration-baby-shower-buffet", "decoration-baby-shower-macarons"))) + "</div></div>"
-    if cle == "home-staging": return grille(s[0], "etapes suite-etapes") + '<div class="large bas"><div class="trio haut">' + "".join(map(fig, ("cuisine-ouverte-jardin-table-bois", "entree-sol-bois-suspensions", "douche-carrelage-bleu"))) + f'</div></div><div class="serre-haut">{colonnes(s[1:3])}</div>'
-    return grille(s[0], "points") + solo(s[1], "table-ete-sous-tonnelle", True) + cote(s[2])
-AMB = ("decoration-console-bleu-blanc", "decoration-salle-a-manger-rose", "rangement-placard-paniers-boites", "amenagement-decoration-terrasse")
+    if cle == "conseil": return cote(s[0]) + f'<div class="serre-haut">{colonnes(s[1:3])}</div>' + bloc_paires(avap("cuisine"))
+    if cle == "decoration": return grille(s[0], "etapes") + f'<div class="serre-haut">{cote(s[1])}</div>' + bloc_paires(avap("salon-deco"), avap("chambre", inv=True))
+    if cle == "rangement": return cote(s[0]) + f'<div class="serre-haut">{cote(s[1])}</div>' + bloc_paires(avap("dressing", s[2])) + cote(s[3])
+    if cle == "reorganisation": return cote(s[0]) + f'<div class="serre-haut">{colonnes(s[1:4])}</div>' + bloc_paires(avap("reorganisation"))
+    if cle == "evenements": return grille(s[0], "points") + cote(s[1]) + bloc_paires(avap("table-fete")) + cote(s[2])
+    if cle == "home-staging": return grille(s[0], "etapes suite-etapes") + bloc_paires(avap("salon-staging"), avap("chambre", inv=True)) + f'<div class="serre-haut">{colonnes(s[1:3])}</div>'
+    return grille(s[0], "points") + bloc_paires(avap("balcon", s[1])) + cote(s[2])
 for s in SERVICES:
     p = T[s["cle"]]; x = p["sec"]; q = "?projet=" + s["cle"]
-    page(s["fichier"], p["titre"], p["meta"], crumbs((s["nom"], "")) + tete(p, x[0], s["photo"], q, s["photo"] in AMB) + milieu(s["cle"], x[1:-2]) + questions(x[-2]) + aussi(s["liens"]) + fin(x[-1], q),
+    page(s["fichier"], p["titre"], p["meta"], crumbs((s["nom"], "")) + tete(p, x[0], s["photo"], q) + milieu(s["cle"], x[1:-2]) + questions(x[-2]) + aussi(s["liens"]) + fin(x[-1], q),
      [{"@type": "Service", "name": s["nom"], "serviceType": s["nom"], "description": p["meta"], "areaServed": {"@type": "City", "name": "Toulouse"}, "provider": {"@id": ID}}, BIZ, PERS, ld_faq(fq(x[-2])), ld_fil(s["nom"])])
 
 # ---------- Réalisations et inspirations
 def projet(s, photos, cls):
     return f'<section class="projet large"><div class="projet-txt"><h2>{s["t"]}</h2>{corps(s["c"])}</div><div class="{cls}">' + "".join(map(fig, photos)) + "</div></section>"
 p = T["realisations"]; x = p["sec"]
-page("realisations.html", p["titre"], p["meta"], crumbs(("Réalisations", "")) + tete_simple(p, x[0]).replace("@asbydeco", f'<a href="{C["INSTAGRAM"]}" rel="noopener">@asbydeco</a>')
- + projet(x[1], ("decoration-cuisine-verte-bois", "cuisine-ouverte-jardin-table-bois", "entree-sol-bois-suspensions", "douche-carrelage-bleu"), "trio haut quatre")
- + f'<div class="sec fond"><div class="large">{paire(*HALLO, x[2], niveau="h2")}{paire(*TABLE, x[3], True, "h2")}</div></div>'
- + projet(x[4], ("decoration-baby-shower-salle-ballons", "decoration-baby-shower-rose-vert", "decoration-baby-shower-buffet", "decoration-baby-shower-macarons"), "trio quatre")
- + projet(x[5], ("decoration-etagere-bleue", "decoration-halloween-cheminee-marbre"), "trio mixte") + fin(x[6], insta=True), [BIZ, PERS, ld_fil("Réalisations")])
+def plus(n):  # texte de la paire + lien vers la prestation
+    t, txt_, cle = PAIRES[n]
+    return {"t": t, "c": [("p", txt_), ("p", f'<a class="suite" href="{S[cle]["fichier"]}">{S[cle]["nom"]}</a>')]}
+page("realisations.html", p["titre"], p["meta"], crumbs(("Avant / après", "")) + tete_simple(p, x[0])
+ + bloc_paires(*(avap(n, plus(n), bool(i % 2)) for i, n in enumerate(PAIRES))) + fin(x[1], insta=True), [BIZ, PERS, ld_fil("Avant / après")])
 p = T["inspirations"]; x = p["sec"]
-PHOTOS = [("inspiration-decoration-mediterraneenne", "amenagement-decoration-terrasse", "table-ete-sous-tonnelle"), ("decoration-console-bleu-blanc", "decoration-etagere-bleue", "verre-bleu-pichet-motifs"),
- ("decoration-salle-a-manger-rose", "salle-a-manger-rose-cuivre-fleurs"), ("buffet-vert-campagne-chic", "decoration-console-miroir-dore"), ("rangement-dressing-organisation", "rangement-placard-paniers-boites")]
-page("inspirations.html", p["titre"], p["meta"], (crumbs(("Inspirations", "")) + tete_simple(p, x[0])).replace("page Réalisations", 'page <a href="realisations.html">Réalisations</a>')
+PHOTOS = [("balcon-apres", "reorganisation-apres"), ("salon-deco-apres", "chambre-apres"), ("cuisine-apres", "salon-staging-apres"), ("table-fete-apres",), ("dressing-apres",)]
+page("inspirations.html", p["titre"], p["meta"], (crumbs(("Inspirations", "")) + tete_simple(p, x[0])).replace("page Avant / après", 'page <a href="realisations.html">Avant / après</a>')
  + "".join(projet(s, f, f"trio amb amb{len(f)}") for s, f in zip(x[1:6], PHOTOS)) + fin(x[6]), [BIZ, PERS, ld_fil("Inspirations")])
 
 # ---------- À propos
 p = T["a-propos"]; x = p["sec"]
 plus = corps(x[2]["c"])
 for a, (_, v) in zip(SERVICES, [("", v) for v in next(v for k, v in x[2]["c"] if k == "l")]): plus = plus.replace(f"<li>{v}</li>", f'<li><a href="{a["fichier"]}">{v.rstrip(".")}</a></li>')
-page("a-propos.html", p["titre"], p["meta"], crumbs(("À propos", "")) + tete(p, x[0], "anne-sophie-oger-decoratrice-interieur") + cote(x[1])
+page("a-propos.html", p["titre"], p["meta"], crumbs(("À propos", "")) + tete(p, x[0], "salon-staging-apres") + cote(x[1])
  + f'<div class="serre-haut"><section class="sec large deux"><h2>{x[2]["t"]}</h2><div class="cote">{plus}</div></section></div>' + cote(x[3], True) + f'<div class="haut">{aussi(["accueil", "realisations"])}</div>' + fin(x[4], insta=True, mail=True), [PERS, BIZ, ld_fil("À propos")])
 
 # ---------- Devis
@@ -266,7 +264,7 @@ p = T["mentions"]
 page("mentions-legales.html", p["titre"], p["meta"], f'''{crumbs(("Mentions légales", ""))}<div class="large texte"><h1>{p["h1"]}</h1>
 <h2>Éditrice du site</h2><p>Le présent site est édité par :</p><p>Anne-Sophie Oger<br>Nom commercial : {C["MARQUE"]}<br>{ac("STATUT", "Statut juridique")}<br>{ac("SIRET", "Numéro SIRET")}<br>{ac("ADRESSE", "Adresse professionnelle")}<br>Téléphone : {C["TEL"]}<br>E-mail : {C["EMAIL"]}</p><p>Directrice de la publication : Anne-Sophie Oger.</p>
 <h2>Hébergement du site</h2><p>{ac("HEB_NOM", "Nom de l'hébergeur")}<br>{ac("HEB_ADRESSE", "Adresse de l'hébergeur")}<br>{ac("HEB_TEL", "Téléphone de l'hébergeur")}</p>
-<h2>Propriété intellectuelle</h2><p>Les textes, photographies et éléments graphiques présents sur ce site sont protégés par le droit de la propriété intellectuelle, sauf mention contraire.</p><p>Ils ne peuvent pas être reproduits, utilisés ou diffusés sans autorisation préalable de leur titulaire.</p><p>Les photographies de la page Réalisations présentent des projets réalisés par Anne-Sophie Oger. Les autres visuels peuvent être des images d'ambiance utilisées à titre d'illustration.</p>
+<h2>Propriété intellectuelle</h2><p>Les textes, photographies et éléments graphiques présents sur ce site sont protégés par le droit de la propriété intellectuelle, sauf mention contraire.</p><p>Ils ne peuvent pas être reproduits, utilisés ou diffusés sans autorisation préalable de leur titulaire.</p><p>Les visuels avant / après de ce site sont des simulations, utilisées à titre d'illustration. Ils ne représentent pas des chantiers réalisés. Les photos d'ambiance de la page d'accueil proviennent de Freepik.</p>
 <h2 id="donnees">Données personnelles</h2><p>Le formulaire de contact permet de transmettre à Anne-Sophie Oger les informations nécessaires au traitement de votre demande : nom, coordonnées, commune et contenu du message.</p><p>Ces informations sont utilisées uniquement pour répondre à votre demande et échanger avec vous au sujet de votre projet.</p><p>Elles ne sont ni vendues ni transmises à des tiers.</p><p>Les données sont conservées au maximum trois ans après le dernier échange, sous réserve des obligations légales applicables.</p><p>Conformément à la réglementation relative à la protection des données personnelles, vous pouvez demander l'accès à vos données, leur rectification ou leur suppression en écrivant à : <a href="mailto:{C["EMAIL"]}">{C["EMAIL"]}</a></p><p>Vous pouvez également introduire une réclamation auprès de la CNIL : <a href="https://www.cnil.fr" rel="noopener">www.cnil.fr</a>.</p>
 <h2>Cookies</h2><p>Ce site n'utilise ni cookie publicitaire ni outil de mesure d'audience.</p></div>''', index=False)
 p = T["404"]; s = p["sec"][0]

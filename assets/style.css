@@ -280,3 +280,20 @@ html:not(.anim) .defile-in,html:not(.anim) .defile ul{width:auto;flex-wrap:wrap}
 .tri img{display:block}.tri>div:nth-child(1) img{object-position:72% 50%}.tri>div:nth-child(2) img{object-position:52% 50%}.tri>div:nth-child(3) img{object-position:62% 50%}
 .credit{position:absolute;right:0;bottom:0;padding:4px 10px;background:rgb(255 255 255/.86);color:var(--nuit);font-size:13px;line-height:1.4}
 @media(max-width:900px){.hero-photo{height:auto;aspect-ratio:4/3;max-height:460px}.tri{gap:4px}.credit{right:auto;left:0}}
+
+/* ===== nouvelles photos : leur format 4/3, dans la mise en page d'origine ===== */
+.simu{grid-column:1/-1;font-size:14px;margin-top:4px}
+.paire-photos{grid-template-columns:1fr 1fr;align-items:start}
+.paire-photos .av,.paire-photos .ap{aspect-ratio:4/3}
+.intro-photo,.p-hero-photo .coupe,.trio.amb figure,.trio.amb2 figure,.trio.amb3 figure:first-child{aspect-ratio:4/3}
+.trio.amb.amb1{grid-template-columns:minmax(0,640px)}
+@media(max-width:900px){.intro-photo{max-width:560px}}
+@media(max-width:600px){.paire-photos{grid-template-columns:minmax(0,1fr)}}
+/* cartes de prestations : photo entière, texte dessous (ou dessus, en damier) */
+.duo,.duo:nth-child(7){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.duo .car{min-height:0;aspect-ratio:auto}.duo:nth-child(n) .car:first-child{order:0;aspect-ratio:4/3}
+.duo:nth-child(n) .car::after{display:none}.duo+.duo{margin-top:0}.sol{row-gap:16px}
+@media(min-width:1041px){
+.duo:nth-child(4n+2),.duo:nth-child(4n+3){grid-template-rows:1fr auto}
+.duo:nth-child(4n+2) .car:first-child,.duo:nth-child(4n+3) .car:first-child{order:2!important}
+.duo:nth-child(7){grid-template-columns:1fr 1fr;grid-template-rows:auto}.duo:nth-child(7) .car:first-child{order:0!important}.duo:nth-child(7) .car-plus{display:none}}
